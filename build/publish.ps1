@@ -71,7 +71,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Derleme başarısız.' }
 
 Write-Host '2/3  Paketleniyor (Setup.exe + güncelleme paketi)…' -ForegroundColor Cyan
 vpk pack --packId Nova --packVersion $Version --packDir $publishDir --mainExe Nova.exe --runtime win-x64 `
-    --packTitle 'Nova' --packAuthors 'Nova' `
+    --packTitle 'Nova' --packAuthors 'NovaSpower' `
     --icon (Join-Path $assets 'nova.ico') --splashImage (Join-Path $assets 'splash.png') `
     --shortcuts 'Desktop,StartMenuRoot' --outputDir $releaseDir
 if ($LASTEXITCODE -ne 0) { throw 'Paketleme başarısız.' }

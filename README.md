@@ -8,7 +8,7 @@ Profil durumları, canlı değişkenler ve **YouTube Music** paylaşımı: kapak
 
 [**⬇ Nova'yı indir (Setup.exe)**](https://github.com/rimukyizm/nova/releases/latest/download/Nova-win-Setup.exe)
 
-![C#](https://img.shields.io/badge/C%23-.NET%2010-7c3aed?style=flat-square) ![WPF](https://img.shields.io/badge/UI-WPF-d6b67a?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0a0a0d?style=flat-square) ![Lisans](https://img.shields.io/badge/lisans-MIT-4ade80?style=flat-square)
+![C#](https://img.shields.io/badge/C%23-.NET%2010-7c3aed?style=flat-square) ![WPF](https://img.shields.io/badge/UI-WPF-d6b67a?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0a0a0d?style=flat-square) ![Lisans](https://img.shields.io/badge/lisans-PolyForm%20Noncommercial-d6b67a?style=flat-square)
 
 <img src="docs/studio.png" width="860" alt="Nova Stüdyo">
 
@@ -101,3 +101,14 @@ dotnet run --project src\Nova
 ```
 
 Gereken: .NET 10 SDK. Paketleme için `vpk` (betik eksikse kendisi kurar).
+
+## Lisans
+
+Nova, [PolyForm Noncommercial 1.0.0](LICENSE.md) lisansıyla paylaşılır. © 2026 **NovaSpower**
+
+- ✅ Kişisel ve ticari olmayan kullanım serbest: indir, kullan, incele, değiştir, paylaş.
+- ✅ Kodu kendi projende kullanabilirsin; ancak dağıttığın her kopyada lisans metni ve **NovaSpower** bildirim satırları (`Required Notice:`) yer almalı.
+- ❌ Nova'yı veya ondan türetilen bir projeyi **ücretli satmak** ya da ticari amaçla kullanmak yasaktır.
+- Ticari kullanım için izin almak isteyenler GitHub üzerinden iletişime geçebilir.
+
+Üçüncü taraf bileşenler ve yazı tipleri için: [NOTICE.md](NOTICE.md)

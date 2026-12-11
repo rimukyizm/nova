@@ -1,0 +1,142 @@
+<UserControl x:Class="Nova.Views.GuideView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="StepNumber" TargetType="Border">
+            <Setter Property="Width" Value="34"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="CornerRadius" Value="17"/>
+            <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="0,0,16,0"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+        </Style>
+        <Style x:Key="StepText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="20"/>
+            <Setter Property="Margin" Value="0,4,0,0"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="30,0,26,22">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="640"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="0,2,0,18">
+            <TextBlock Text="Rehber" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Discord'da “Nova oynuyor” yazdırmak dört adım sürer." Style="{StaticResource PageSubtitle}"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" Style="{StaticResource NovaScroll}" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,4,10">
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,22">
+                            <Border Style="{StaticResource StepNumber}">
+                                <TextBlock Text="1" FontWeight="ExtraBold" FontSize="14" Foreground="{DynamicResource AccentHiBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel>
+                                <TextBlock Text="Discord'da bir uygulama oluştur" Style="{StaticResource CardTitle}"/>
+                                <TextBlock Style="{StaticResource StepText}">
+                                    Developer Portal'da <Run Text="New Application" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="Bold"/> butonuna bas
+                                    ve adını <Run Text="Nova" Foreground="{DynamicResource AccentHiBrush}" FontWeight="Bold"/> koy. Discord'da “… oynuyor”
+                                    kısmında görünen isim budur; istediğin zaman değiştirebilirsin.
+                                </TextBlock>
+                                <Button Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Margin="0,12,0,0"
+                                        Command="{Binding OpenUrlCommand}" CommandParameter="https://discord.com/developers/applications">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Developer Portal'ı aç" VerticalAlignment="Center"/>
+                                        <TextBlock Text="&#xE8A7;" FontFamily="{StaticResource IconFont}" FontSize="11" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </DockPanel>
+
+                        <DockPanel Margin="0,0,0,22">
+                            <Border Style="{StaticResource StepNumber}">
+                                <TextBlock Text="2" FontWeight="ExtraBold" FontSize="14" Foreground="{DynamicResource AccentHiBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel>
+                                <TextBlock Text="Uygulama Kimliğini kopyala" Style="{StaticResource CardTitle}"/>
+                                <TextBlock Style="{StaticResource StepText}">
+                                    <Run Text="General Information" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="Bold"/> sayfasındaki
+                                    <Run Text="Application ID" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="Bold"/> değerini kopyala ve
+                                    Stüdyo'daki Uygulama Kimliği alanına yapıştır. Doğruysa uygulamanın adı yeşil tikle görünür.
+                                </TextBlock>
+                            </StackPanel>
+                        </DockPanel>
+
+                        <DockPanel Margin="0,0,0,22">
+                            <Border Style="{StaticResource StepNumber}">
+                                <TextBlock Text="3" FontWeight="ExtraBold" FontSize="14" Foreground="{DynamicResource AccentHiBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel>
+                                <TextBlock Text="Görsel ekle (isteğe bağlı)" Style="{StaticResource CardTitle}"/>
+                                <TextBlock Style="{StaticResource StepText}">
+                                    <Run Text="Rich Presence › Art Assets" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="Bold"/> bölümüne
+                                    görsel yükle (en az 512×512). Yüklediğin görselin adını Görseller alanına yaz ya da ▾ ile listeden seç.
+                                    Dilersen https:// ile başlayan herhangi bir görsel bağlantısı da kullanabilirsin.
+                                </TextBlock>
+                            </StackPanel>
+                        </DockPanel>
+
+                        <DockPanel>
+                            <Border Style="{StaticResource StepNumber}">
+                                <TextBlock Text="4" FontWeight="ExtraBold" FontSize="14" Foreground="{DynamicResource AccentHiBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel>
+                                <TextBlock Text="Yayını başlat" Style="{StaticResource CardTitle}"/>
+                                <TextBlock Style="{StaticResource StepText}">
+                                    Discord masaüstü uygulaması açıkken <Run Text="Yayını Başlat" Foreground="{DynamicResource AccentHiBrush}" FontWeight="Bold"/>'a bas.
+                                    Görünmüyorsa Discord'da <Run Text="Ayarlar › Etkinlik Gizliliği › Algılanan etkinliği paylaş" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="Bold"/>
+                                    seçeneğinin açık olduğundan emin ol.
+                                </TextBlock>
+                            </StackPanel>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,16">
+                            <Border Style="{StaticResource CardIcon}">
+                                <TextBlock Text="&#xE943;" Style="{StaticResource Glyph}" FontSize="14" Foreground="{DynamicResource AccentHiBrush}"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Değişkenler" Style="{StaticResource CardTitle}"/>
+                                <TextBlock Text="Metinlerin içine yaz; Nova her dakika günceller." Style="{StaticResource CardSubtitle}"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <ItemsControl ItemsSource="{Binding PlaceholderList}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="130"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border CornerRadius="8" Background="{StaticResource InputBrush}" BorderBrush="{StaticResource InputBorderBrush}"
+                                                BorderThickness="1" Padding="9,4" HorizontalAlignment="Left">
+                                            <TextBlock Text="{Binding Token}" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource AccentHiBrush}"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Text="{Binding Description}" Foreground="{StaticResource TextSecondaryBrush}"
+                                                   VerticalAlignment="Center" FontSize="12.5"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

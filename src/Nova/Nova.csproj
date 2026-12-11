@@ -1,0 +1,60 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Windows medya oturumlarını (YouTube Music algılama) okumak için Windows SDK projeksiyonu -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+
+    <AssemblyName>Nova</AssemblyName>
+    <RootNamespace>Nova</RootNamespace>
+    <StartupObject>Nova.Program</StartupObject>
+    <ApplicationIcon>Assets\nova.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <Version>1.0.0</Version>
+    <Product>Nova</Product>
+    <Company>Nova</Company>
+    <Authors>Nova</Authors>
+    <Description>Nova — Discord Rich Presence Studio</Description>
+    <Copyright>© Nova</Copyright>
+
+    <SatelliteResourceLanguages>tr;en</SatelliteResourceLanguages>
+
+    <!-- Arka planda düşük bellek: iş istasyonu GC, eşzamanlı GC yok, bellek tasarrufu modu -->
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CA1416;MVVMTK0045</NoWarn>
+
+    <!-- Güncelleme kaynağı derleme sırasında gömülür (build/publish.ps1 ayarlar). -->
+    <NovaUpdateFeed Condition="'$(NovaUpdateFeed)' == ''"></NovaUpdateFeed>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="NovaUpdateFeed" Value="$(NovaUpdateFeed)" />
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7" />
+    <RuntimeHostConfigurationOption Include="System.GC.RetainVM" Value="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Fonts\*.ttf" />
+    <Resource Include="Assets\Backgrounds\*.png" />
+    <Resource Include="Assets\Backgrounds\*.jpg" />
+    <Resource Include="Assets\nova-avatar.png" />
+    <Resource Include="Assets\nova-star.png" />
+    <Resource Include="Assets\nova.ico" />
+    <None Remove="Assets\splash.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Velopack" Version="1.2.161" />
+  </ItemGroup>
+
+</Project>

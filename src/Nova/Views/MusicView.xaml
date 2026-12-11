@@ -1,0 +1,436 @@
+<UserControl x:Class="Nova.Views.MusicView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="RowTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style x:Key="RowHint" TargetType="TextBlock" BasedOn="{StaticResource CardSubtitle}"/>
+        <Style x:Key="Row" TargetType="DockPanel">
+            <Setter Property="Margin" Value="0,0,0,16"/>
+            <Setter Property="LastChildFill" Value="True"/>
+        </Style>
+        <Style x:Key="PreviewButton" TargetType="Border">
+            <Setter Property="CornerRadius" Value="9"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Background" Value="#1AFFFFFF"/>
+            <Setter Property="BorderBrush" Value="#12FFFFFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="30,0,26,22" DataContext="{Binding Music}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="572"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ═════════════ Ayarlar ═════════════ -->
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Margin="0,2,0,16">
+                <TextBlock Text="Müzik" Style="{StaticResource PageTitle}"/>
+                <TextBlock Text="YouTube Music'te dinlediğin şarkı; kapağı, sanatçısı ve kaçıncı saniyede olduğuyla Discord'da görünsün."
+                           Style="{StaticResource PageSubtitle}"/>
+            </StackPanel>
+
+            <ScrollViewer x:Name="EditorScroll" Grid.Row="1" Style="{StaticResource NovaScroll}" VerticalScrollBarVisibility="Auto"
+                          PreviewGotKeyboardFocus="OnEditorFocus">
+                <StackPanel Margin="0,0,4,10">
+
+                    <!-- Uygulama -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,16">
+                                <Border Style="{StaticResource CardIcon}">
+                                    <TextBlock Text="&#xE8D6;" Style="{StaticResource Glyph}" FontSize="14" Foreground="{DynamicResource AccentHiBrush}"/>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Discord uygulaması" Style="{StaticResource CardTitle}"/>
+                                    <TextBlock Text="Discord'da “… dinliyor” kısmında bu uygulamanın adı yazar." Style="{StaticResource CardSubtitle}"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <TextBlock Text="Uygulama Kimliği (Application ID)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding ClientId, UpdateSourceTrigger=PropertyChanged}" Tag="Developer Portal › General Information › Application ID" MaxLength="21"/>
+                            <TextBlock Text="{Binding AppLookupStatus}" Style="{StaticResource HintText}"/>
+                            <TextBlock Style="{StaticResource HintText}" TextWrapping="Wrap" Margin="2,6,0,0">
+                                <Run Text="İpucu: Developer Portal'da adı"/>
+                                <Run Text="YouTube Music" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                <Run Text="olan ikinci bir uygulama oluştur, simgesine YouTube Music logosunu koy ve kimliğini buraya yapıştır."/>
+                            </TextBlock>
+                            <Button Style="{StaticResource LinkButton}" HorizontalAlignment="Left" Margin="0,8,0,0"
+                                    Content="Developer Portal'ı aç ↗"
+                                    Command="{Binding DataContext.OpenUrlCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="https://discord.com/developers/applications"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Algılama -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,16">
+                                <Border Style="{StaticResource CardIcon}">
+                                    <TextBlock Text="&#xE93E;" Style="{StaticResource Glyph}" FontSize="14" Foreground="{DynamicResource AccentHiBrush}"/>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Algılanan oynatıcılar" Style="{StaticResource CardTitle}"/>
+                                    <TextBlock Text="Windows medya kontrollerinden okunur: tarayıcı, YouTube Music uygulaması (PWA) ya da masaüstü uygulaması."
+                                               Style="{StaticResource CardSubtitle}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <TextBlock Text="Şu an hiçbir uygulama müzik çalmıyor." Margin="2,0,0,12">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource HintText}">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Sessions.Count}" Value="0">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <ItemsControl ItemsSource="{Binding Sessions}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border CornerRadius="12" Background="#08FFFFFF" BorderBrush="#10FFFFFF" BorderThickness="1"
+                                                Padding="14,11" Margin="0,0,0,10">
+                                            <DockPanel>
+                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock Text="Her zaman paylaş" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}"
+                                                               VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                                    <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding Allowed}"/>
+                                                </StackPanel>
+                                                <StackPanel Margin="0,0,14,0">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Ellipse Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center">
+                                                            <Ellipse.Style>
+                                                                <Style TargetType="Ellipse">
+                                                                    <Setter Property="Fill" Value="#76716A"/>
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsYouTubeMusic}" Value="True">
+                                                                            <Setter Property="Fill" Value="{StaticResource SuccessBrush}"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Ellipse.Style>
+                                                        </Ellipse>
+                                                        <TextBlock Text="{Binding AppName}" FontSize="13.5" FontWeight="Bold"/>
+                                                        <TextBlock Text="  ·  " Foreground="{StaticResource TextMutedBrush}"/>
+                                                        <TextBlock Text="{Binding Reason}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}"
+                                                                   VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                    <TextBlock Text="{Binding NowText}" FontSize="12.5" Margin="16,4,0,0" Foreground="{StaticResource TextSecondaryBrush}"
+                                                               TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <DockPanel Style="{StaticResource Row}" Margin="0,6,0,0">
+                                <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding AcceptAnyBrowser}"/>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Tarayıcıdaki tüm medyayı paylaş" Style="{StaticResource RowTitle}"/>
+                                    <TextBlock Text="Kapalıyken yalnızca YouTube Music penceresi/sekmesi açık olan tarayıcı paylaşılır."
+                                               Style="{StaticResource RowHint}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Metinler -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,16">
+                                <Border Style="{StaticResource CardIcon}">
+                                    <TextBlock Text="&#xE8D2;" Style="{StaticResource Glyph}" FontSize="14" Foreground="{DynamicResource AccentHiBrush}"/>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Görünüm" Style="{StaticResource CardTitle}"/>
+                                    <TextBlock Text="Satırları değişkenlerle istediğin gibi düzenle." Style="{StaticResource CardSubtitle}"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <TextBlock Text="1. satır" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding DetailsTemplate, UpdateSourceTrigger=PropertyChanged}" Tag="{}{sarki}" MaxLength="128"/>
+                            <TextBlock Text="2. satır" Style="{StaticResource FieldLabel}" Margin="2,14,0,7"/>
+                            <TextBox Text="{Binding StateTemplate, UpdateSourceTrigger=PropertyChanged}" Tag="{}{sanatci}" MaxLength="128"/>
+                            <TextBlock Text="Kapağın üzerine gelince" Style="{StaticResource FieldLabel}" Margin="2,14,0,7"/>
+                            <TextBox Text="{Binding LargeTextTemplate, UpdateSourceTrigger=PropertyChanged}" Tag="{}{album}" MaxLength="128"/>
+                            <TextBlock Text="Değişkenler — tıkla, imlecin olduğu alana eklensin" Style="{StaticResource HintText}" Margin="2,14,0,8"/>
+                            <ItemsControl ItemsSource="{Binding PlaceholderList}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{StaticResource ChipButton}" Content="{Binding Token}" Tag="{Binding Token}"
+                                                ToolTip="{Binding Description}" Click="OnPlaceholderClick"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="Üye listesinde göster" Style="{StaticResource FieldLabel}" Margin="2,16,0,7"/>
+                            <Border Style="{StaticResource SegmentHost}">
+                                <UniformGrid Rows="1">
+                                    <RadioButton Style="{StaticResource SegmentButton}" Content="Uygulama adı"
+                                                 IsChecked="{Binding StatusDisplay, Converter={StaticResource EnumBool}, ConverterParameter=Name}"/>
+                                    <RadioButton Style="{StaticResource SegmentButton}" Content="2. satır"
+                                                 IsChecked="{Binding StatusDisplay, Converter={StaticResource EnumBool}, ConverterParameter=State}"/>
+                                    <RadioButton Style="{StaticResource SegmentButton}" Content="1. satır"
+                                                 IsChecked="{Binding StatusDisplay, Converter={StaticResource EnumBool}, ConverterParameter=Details}"/>
+                                </UniformGrid>
+                            </Border>
+                            <TextBlock Style="{StaticResource HintText}">
+                                <Run Text="Listede şöyle yazar: "/><Run Text="{Binding MemberListText, Mode=OneWay}" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Kapak ve seçenekler -->
+                    <Border Style="{StaticResource Card}" Margin="0">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,18">
+                                <Border Style="{StaticResource CardIcon}">
+                                    <TextBlock Text="&#xEB9F;" Style="{StaticResource Glyph}" FontSize="14" Foreground="{DynamicResource AccentHiBrush}"/>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Kapak ve seçenekler" Style="{StaticResource CardTitle}"/>
+                                    <TextBlock Text="Spotify gibi: kapak, ilerleme çubuğu ve dinleme butonu." Style="{StaticResource CardSubtitle}"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <DockPanel Style="{StaticResource Row}">
+                                <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding FindCover}"/>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Albüm kapağını göster" Style="{StaticResource RowTitle}"/>
+                                    <TextBlock Text="Kapak, şarkı adı ve sanatçıyla iTunes / Deezer'da aranır (yalnızca bu iki bilgi gönderilir)."
+                                               Style="{StaticResource RowHint}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <TextBlock Text="Kapak bulunamazsa" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding FallbackImage, UpdateSourceTrigger=PropertyChanged}" Tag="Art Assets anahtarı veya https:// bağlantı (boşsa uygulama simgesi)"/>
+                            <Grid Margin="0,14,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="14"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Küçük görsel" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox Text="{Binding SmallImage, UpdateSourceTrigger=PropertyChanged}" Tag="anahtar veya bağlantı"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Küçük görsel yazısı" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox Text="{Binding SmallText, UpdateSourceTrigger=PropertyChanged}" Tag="YouTube Music" MaxLength="128"/>
+                                </StackPanel>
+                            </Grid>
+                            <DockPanel Style="{StaticResource Row}">
+                                <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ShowProgress}"/>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="İlerleme çubuğu" Style="{StaticResource RowTitle}"/>
+                                    <TextBlock Text="Geçen süre ve şarkının uzunluğu (1:12 ━━━━ 3:45)." Style="{StaticResource RowHint}"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <DockPanel Style="{StaticResource Row}">
+                                <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ShowPaused}"/>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Duraklatınca da göster" Style="{StaticResource RowTitle}"/>
+                                    <TextBlock Text="Kapalıyken duraklatılan şarkı birkaç saniye sonra durumundan kalkar." Style="{StaticResource RowHint}"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <DockPanel Style="{StaticResource Row}" Margin="0,0,0,10">
+                                <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ShowButton}"/>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="Dinleme butonu" Style="{StaticResource RowTitle}"/>
+                                    <TextBlock Text="Başkaları tıklayınca şarkı YouTube Music'te aranır." Style="{StaticResource RowHint}"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <TextBox Text="{Binding ButtonLabel, UpdateSourceTrigger=PropertyChanged}" Tag="YouTube Music'te dinle" MaxLength="32"
+                                     IsEnabled="{Binding ShowButton}"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- ═════════════ Canlı önizleme ═════════════ -->
+        <StackPanel Grid.Column="1" Width="350" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+            <Border CornerRadius="20" Background="#F0111115" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1">
+                <StackPanel>
+                    <DockPanel Margin="16,13,16,0">
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding DetectStatus}" FontSize="11" FontWeight="SemiBold" MaxWidth="200"
+                                   TextTrimming="CharacterEllipsis" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="6" Height="6" Fill="{DynamicResource AccentBrush}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding Source='CANLI ÖNİZLEME', Converter={StaticResource Tracking}}" FontSize="10" FontWeight="ExtraBold"
+                                       Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <!-- kullanıcı -->
+                    <Grid Margin="16,12,16,14" DataContext="{Binding DataContext, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Width="48" Height="48" Margin="0,0,12,0">
+                            <Ellipse>
+                                <Ellipse.Fill>
+                                    <ImageBrush ImageSource="pack://application:,,,/Assets/nova-avatar.png" Stretch="UniformToFill"/>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                            <Ellipse Visibility="{Binding UserAvatar, Converter={StaticResource Vis}}">
+                                <Ellipse.Fill>
+                                    <ImageBrush ImageSource="{Binding UserAvatar}" Stretch="UniformToFill"/>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                            <Ellipse Width="15" Height="15" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-2,-2"
+                                     Fill="{StaticResource SuccessBrush}" Stroke="#111115" StrokeThickness="3"/>
+                        </Grid>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock FontSize="15.5" FontWeight="ExtraBold" TextTrimming="CharacterEllipsis">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Text" Value="{Binding UserDisplayName}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding UserDisplayName}" Value="{x:Null}">
+                                                <Setter Property="Text" Value="Nova"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis"
+                                       Text="{Binding Music.MemberListText}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- aktivite -->
+                    <Border Margin="12,0,12,12" CornerRadius="14" Background="#0BFFFFFF" BorderBrush="#10FFFFFF" BorderThickness="1"
+                            Padding="14,12,14,14">
+                        <StackPanel>
+                            <TextBlock FontSize="10" FontWeight="ExtraBold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,10"
+                                       Text="{Binding Source='DİNLİYOR', Converter={StaticResource Tracking}}"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid Width="80" Height="80" Margin="0,0,14,0" ToolTip="{Binding PreviewLargeText}" Background="Transparent">
+                                    <Border CornerRadius="12" Background="#16FFFFFF">
+                                        <TextBlock Text="&#xE8D6;" Style="{StaticResource Glyph}" FontSize="22" Foreground="{StaticResource TextMutedBrush}"/>
+                                    </Border>
+                                    <Border CornerRadius="12" Visibility="{Binding AppIcon, Converter={StaticResource Vis}}">
+                                        <Border.Background>
+                                            <ImageBrush ImageSource="{Binding AppIcon}" Stretch="UniformToFill"/>
+                                        </Border.Background>
+                                    </Border>
+                                    <Border CornerRadius="12" Visibility="{Binding CoverImage, Converter={StaticResource Vis}}">
+                                        <Border.Background>
+                                            <ImageBrush ImageSource="{Binding CoverImage}" Stretch="UniformToFill"/>
+                                        </Border.Background>
+                                    </Border>
+                                    <Border CornerRadius="12" Background="#99000000" Visibility="{Binding IsPaused, Converter={StaticResource Vis}}">
+                                        <TextBlock Text="&#xE769;" Style="{StaticResource Glyph}" FontSize="20"/>
+                                    </Border>
+                                </Grid>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding AppDisplayName}" FontSize="14" FontWeight="ExtraBold" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock FontSize="12.5" FontWeight="Medium" Margin="0,3,0,0" TextTrimming="CharacterEllipsis">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="{Binding PreviewDetails}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasTrack}" Value="False">
+                                                        <Setter Property="Text" Value="Şarkı bekleniyor…"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding PreviewState}" FontSize="12.5" FontWeight="Medium" Margin="0,2,0,0"
+                                               Foreground="{StaticResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"
+                                               Visibility="{Binding PreviewState, Converter={StaticResource Vis}}"/>
+                                    <TextBlock Text="{Binding PreviewLargeText}" FontSize="11.5" Margin="0,2,0,0"
+                                               Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis"
+                                               Visibility="{Binding PreviewLargeText, Converter={StaticResource Vis}}"/>
+                                </StackPanel>
+                            </Grid>
+                            <!-- ilerleme -->
+                            <Grid Margin="0,12,0,0" Visibility="{Binding ShowProgressBar, Converter={StaticResource Vis}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding ElapsedText}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,10,0"/>
+                                <ProgressBar Grid.Column="1" Height="4" Minimum="0" Maximum="1" Value="{Binding Progress, Mode=OneWay}"
+                                             VerticalAlignment="Center" BorderThickness="0" Background="#22FFFFFF" Foreground="#F3F1EC">
+                                    <ProgressBar.Template>
+                                        <ControlTemplate TargetType="ProgressBar">
+                                            <Border CornerRadius="2" Background="{TemplateBinding Background}" ClipToBounds="True">
+                                                <Grid>
+                                                    <Border x:Name="PART_Track"/>
+                                                    <Border x:Name="PART_Indicator" CornerRadius="2" HorizontalAlignment="Left"
+                                                            Background="{TemplateBinding Foreground}"/>
+                                                </Grid>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </ProgressBar.Template>
+                                </ProgressBar>
+                                <TextBlock Grid.Column="2" Text="{Binding TotalText}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}" Margin="10,0,0,0"/>
+                            </Grid>
+                            <Border Style="{StaticResource PreviewButton}" Margin="0,14,0,0" Visibility="{Binding HasButtonPreview, Converter={StaticResource Vis}}">
+                                <TextBlock Text="{Binding ButtonLabel}" FontSize="12.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Height="1" Background="{StaticResource DividerBrush}"/>
+                    <StackPanel Orientation="Horizontal" Margin="16,11,16,12">
+                        <TextBlock Text="&#xEB9F;" FontFamily="{StaticResource IconFont}" FontSize="11" Foreground="{StaticResource TextMutedBrush}"
+                                   VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBlock FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" MaxWidth="290">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding CoverStatus}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CoverStatus}" Value="">
+                                            <Setter Property="Text" Value="Müzik çalınca burada önizlenir"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Grid Margin="0,14,0,0">
+                <Button Style="{StaticResource PrimaryButton}" Command="{Binding ToggleSharingCommand}"
+                        Visibility="{Binding IsSharing, Converter={StaticResource InvVis}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE768;" FontFamily="{StaticResource IconFont}" FontSize="13" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock Text="Müzik Paylaşımını Başlat" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource StopButton}" Command="{Binding ToggleSharingCommand}"
+                        Visibility="{Binding IsSharing, Converter={StaticResource Vis}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE71A;" FontFamily="{StaticResource IconFont}" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock Text="Müzik Paylaşımını Durdur" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+            <TextBlock HorizontalAlignment="Center" Margin="0,10,0,0" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}"
+                       Text="Müzik çalarken profil durumunun yerine geçer" TextAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,12 @@
+bin/
+obj/
+artifacts/
+releases/
+Nova-Setup.exe
+build/update-feed.txt
+*.user
+.vs/
+.vscode/
+.claude/
+__pycache__/
+*.log

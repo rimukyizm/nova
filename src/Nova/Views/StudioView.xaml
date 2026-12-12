@@ -407,7 +407,7 @@
                                 </Border>
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock Text="Butonlar" Style="{StaticResource CardTitle}"/>
-                                    <TextBlock Text="En fazla iki bağlantı. Discord kendi butonlarını sana göstermez; arkadaşların görür." Style="{StaticResource CardSubtitle}"/>
+                                    <TextBlock Text="En fazla iki bağlantı ekleyebilirsin." Style="{StaticResource CardSubtitle}"/>
                                 </StackPanel>
                             </DockPanel>
 
@@ -442,6 +442,15 @@
                                 <TextBox Grid.Column="2" Text="{Binding Button2Url, UpdateSourceTrigger=PropertyChanged}" Tag="https://"/>
                             </Grid>
                             <TextBlock Text="{Binding Button2Error}" Style="{StaticResource ErrorText}" Visibility="{Binding Button2Error, Converter={StaticResource Vis}}"/>
+                            <Border Margin="0,16,0,0" Padding="12,10" CornerRadius="10" Background="{DynamicResource AccentSoftBrush}"
+                                    BorderBrush="{DynamicResource AccentBorderBrush}" BorderThickness="1">
+                                <DockPanel>
+                                    <TextBlock Text="&#xE946;" FontFamily="{StaticResource IconFont}" FontSize="13" Margin="0,1,10,0"
+                                               Foreground="{DynamicResource AccentHiBrush}" VerticalAlignment="Top"/>
+                                    <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"
+                                               Text="Discord butonları sana göstermez, ama arkadaşların görür. Kontrol etmek için profiline başka bir hesaptan ya da telefondan bak."/>
+                                </DockPanel>
+                            </Border>
                         </StackPanel>
                     </Border>
                 </StackPanel>

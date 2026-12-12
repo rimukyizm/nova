@@ -319,7 +319,8 @@ public sealed partial class ProfileViewModel : ObservableObject
         if (!enabled) return "";
         if (string.IsNullOrWhiteSpace(label)) return "Buton yazısı gerekli";
         if (label.Trim().Length > ActivityBuilder.MaxButtonLabel) return "Buton yazısı en fazla 32 karakter olabilir";
-        if (!ActivityBuilder.IsValidUrl(url)) return "Bağlantı https:// ile başlamalı";
+        if (string.IsNullOrWhiteSpace(url)) return "Bağlantı gerekli — bağlantısız buton Discord'a gönderilmez";
+        if (!ActivityBuilder.IsValidUrl(url)) return "Geçerli bir bağlantı gir (ör. github.com/kullanici veya https://…)";
         return "";
     }
 

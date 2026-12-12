@@ -21,6 +21,8 @@ param(
     [string]$Feed,
     # Verilirse paketler GitHub Releases'a yüklenir (Feed bir GitHub deposu olmalı).
     [string]$GitHubToken,
+    # Sürüm notu (Markdown). Boşsa build\notes\<sürüm>.md kullanılır.
+    [string]$ReleaseNotes,
     # Paketlemeden sonra Setup.exe'yi çalıştır.
     [switch]$Install
 )
@@ -61,6 +63,11 @@ if (-not (Get-Command vpk -ErrorAction SilentlyContinue)) {
     $env:PATH += ";$env:USERPROFILE\.dotnet\tools"
 }
 
+if (-not $ReleaseNotes) {
+    $candidate = Join-Path $PSScriptRoot "notes\$Version.md"
+    if (Test-Path $candidate) { $ReleaseNotes = $candidate }
+}
+
 if (Test-Path $publishDir) { Remove-Item -Recurse -Force $publishDir }
 
 Write-Host '1/3  Derleniyor…' -ForegroundColor Cyan
@@ -73,7 +80,8 @@ Write-Host '2/3  Paketleniyor (Setup.exe + güncelleme paketi)…' -ForegroundCo
 vpk pack --packId Nova --packVersion $Version --packDir $publishDir --mainExe Nova.exe --runtime win-x64 `
     --packTitle 'Nova' --packAuthors 'NovaSpower' `
     --icon (Join-Path $assets 'nova.ico') --splashImage (Join-Path $assets 'splash.png') `
-    --shortcuts 'Desktop,StartMenuRoot' --outputDir $releaseDir
+    --shortcuts 'Desktop,StartMenuRoot' --outputDir $releaseDir `
+    $(if ($ReleaseNotes) { @('--releaseNotes', $ReleaseNotes) })
 if ($LASTEXITCODE -ne 0) { throw 'Paketleme başarısız.' }
 
 if ($GitHubToken) {
@@ -82,6 +90,10 @@ if ($GitHubToken) {
     vpk upload github --repoUrl $Feed --token $GitHubToken --outputDir $releaseDir `
         --publish --releaseName "Nova $Version" --tag "v$Version"
     if ($LASTEXITCODE -ne 0) { throw 'GitHub yüklemesi başarısız.' }
+    if ($ReleaseNotes -and (Get-Command gh -ErrorAction SilentlyContinue)) {
+        $repo = ($Feed -replace '^https://github.com/', '').TrimEnd('/')
+        gh release edit "v$Version" -R $repo --title "Nova $Version" --notes-file $ReleaseNotes | Out-Null
+    }
 }
 
 Write-Host '3/3  Hazır.' -ForegroundColor Cyan

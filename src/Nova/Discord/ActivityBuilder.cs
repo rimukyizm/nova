@@ -75,10 +75,23 @@ public static class ActivityBuilder
         return s;
     }
 
-    public static bool IsValidUrl(string? url) =>
-        !string.IsNullOrWhiteSpace(url) && url.Length <= MaxUrl &&
-        Uri.TryCreate(url.Trim(), UriKind.Absolute, out var u) &&
-        (u.Scheme == Uri.UriSchemeHttp || u.Scheme == Uri.UriSchemeHttps);
+    /// <summary>"github.com/x" veya "discord.gg/x" gibi şemasız bağlantıların başına https:// ekler.</summary>
+    public static string NormalizeUrl(string? url)
+    {
+        var u = (url ?? "").Trim();
+        if (u.Length == 0 || u.Contains("://", StringComparison.Ordinal)) return u;
+        if (u.Contains(' ') || !u.Contains('.')) return u;
+        return "https://" + u.TrimStart('/');
+    }
+
+    public static bool IsValidUrl(string? url)
+    {
+        var n = NormalizeUrl(url);
+        return n.Length > 0 && n.Length <= MaxUrl &&
+               Uri.TryCreate(n, UriKind.Absolute, out var u) &&
+               (u.Scheme == Uri.UriSchemeHttp || u.Scheme == Uri.UriSchemeHttps) &&
+               u.Host.Contains('.');
+    }
 
     public static bool IsValidClientId(string? id) =>
         !string.IsNullOrWhiteSpace(id) && id.Trim().Length is >= 15 and <= 21 && ulong.TryParse(id.Trim(), out _);
@@ -173,7 +186,7 @@ public static class ActivityBuilder
         if (!enabled) return;
         var l = Clean(Expand(label, ctx), MaxButtonLabel);
         if (l == null || !IsValidUrl(url)) return;
-        buttons.Add(new JsonObject { ["label"] = l, ["url"] = url.Trim() });
+        buttons.Add(new JsonObject { ["label"] = l, ["url"] = NormalizeUrl(url) });
     }
 
     public static string? CleanImage(string? value)

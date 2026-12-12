@@ -395,10 +395,11 @@ public sealed partial class MainViewModel : ObservableObject
     [RelayCommand]
     private void SelectBackground(string key)
     {
-        if (key == "custom" && (string.IsNullOrEmpty(_settings.CustomBackgroundPath) || !File.Exists(_settings.CustomBackgroundPath)))
+        // "Kendi görselin" her tıklamada yeni görsel sorar; vazgeçilirse varsa mevcut görsel kullanılır.
+        if (key == "custom")
         {
-            ChooseCustomBackground();
-            return;
+            if (ChooseCustomBackgroundCore()) return;
+            if (string.IsNullOrEmpty(_settings.CustomBackgroundPath) || !File.Exists(_settings.CustomBackgroundPath)) return;
         }
 
         _settings.Background = key;
@@ -407,20 +408,22 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void ChooseCustomBackground()
+    private void ChooseCustomBackground() => ChooseCustomBackgroundCore();
+
+    private bool ChooseCustomBackgroundCore()
     {
         var dialog = new Microsoft.Win32.OpenFileDialog
         {
             Title = "Arka plan görseli seç",
             Filter = "Görseller|*.png;*.jpg;*.jpeg;*.bmp;*.webp|Tüm dosyalar|*.*",
         };
-        if (dialog.ShowDialog() != true) return;
+        if (dialog.ShowDialog() != true) return false;
 
         try
         {
             var dir = Path.Combine(SettingsStore.DataDir, "backgrounds");
             Directory.CreateDirectory(dir);
-            var target = Path.Combine(dir, $"custom-{DateTime.Now:yyyyMMddHHmmss}{Path.GetExtension(dialog.FileName)}");
+            var target = Path.Combine(dir, $"custom-{DateTime.Now:yyyyMMddHHmmssfff}{Path.GetExtension(dialog.FileName)}");
             File.Copy(dialog.FileName, target, overwrite: true);
             foreach (var old in Directory.GetFiles(dir, "custom-*").Where(f => f != target))
             {
@@ -433,10 +436,12 @@ public sealed partial class MainViewModel : ObservableObject
             ApplyBackground();
             Save();
             ShowToast("Arka plan güncellendi");
+            return true;
         }
         catch (Exception ex)
         {
             ShowToast("Görsel kopyalanamadı: " + ex.Message);
+            return false;
         }
     }
 

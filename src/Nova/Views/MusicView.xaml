@@ -248,7 +248,7 @@
                                 <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ShowButton}"/>
                                 <StackPanel Margin="0,0,16,0">
                                     <TextBlock Text="Dinleme butonu" Style="{StaticResource RowTitle}"/>
-                                    <TextBlock Text="Başkaları tıklayınca şarkı YouTube Music'te aranır." Style="{StaticResource RowHint}"/>
+                                    <TextBlock Text="Başkaları tıklayınca şarkı YouTube Music'te aranır. Discord bu butonu sana göstermez, arkadaşların görür." TextWrapping="Wrap" Style="{StaticResource RowHint}"/>
                                 </StackPanel>
                             </DockPanel>
                             <TextBox Text="{Binding ButtonLabel, UpdateSourceTrigger=PropertyChanged}" Tag="YouTube Music'te dinle" MaxLength="32"
